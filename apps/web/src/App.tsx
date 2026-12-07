@@ -322,6 +322,7 @@ export default function App() {
           food<b>resq</b>
         </a>
         <span>Built for a world where good food finds its people.</span>
+        <a href="/account/">Log in or sign up</a>
         <span>© 2026 FoodResQ</span>
       </footer>
     </div>
