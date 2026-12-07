@@ -1,29 +1,25 @@
 # FoodResQ
 
-Intelligent food surplus redistribution and logistics platform.
+A food-surplus redistribution prototype. It helps donors describe available food and pickup windows, and ranks nearby receivers by distance, quantity, urgency, category, and capacity.
 
-## Monorepo
-- `apps/web` — React, TypeScript, Vite responsive web app
-- `apps/api` — Express, TypeScript, MongoDB, Socket.IO
-- `services/ai` — FastAPI optional OpenAI listing assistant
-- `packages/shared` — shared domain contracts
-- `docs` — architecture and API contracts
+[Existing Vercel frontend](https://foodresq-ten.vercel.app/)
 
-## Implemented foundation
-- Responsive public discovery landing page with live donation and analytics reads
-- Donation listing and geospatial nearby API
-- Explainable weighted receiver matching (30% distance, 25% quantity, 20% urgency, 15% category, 10% capacity)
-- Conditional donation reservation and unique donation/receiver request index
-- Request approval endpoint, Socket.IO events, analytics aggregates
-- Optional editable AI listing suggestions; no food-safety claims
+## Browse the sample listings
 
-## Local development
-Use Node 22+. Copy `.env.example` to `.env`, configure MongoDB and a strong JWT secret, then install workspace dependencies and run `npm run dev`. Docker Compose is included as a starting point. Web: localhost:5173; API: localhost:4000; AI: localhost:8000.
+Use Node.js 22+ and npm.
 
-## Production gaps
-Complete JWT registration/login and role middleware; persistent notifications, pickup and route-plan records; Cloudinary signed uploads; authenticated Socket.IO rooms; OSRM route optimizer; admin verification and audit workflow; replica-set transactions; comprehensive integration/security tests; seed 10 donors, 10 receivers and 40 demo donations; finish donor/receiver/admin UI workflows. Write APIs are not yet protected by JWT, so do not expose them publicly until auth guards are implemented.
+```sh
+npm ci
+npm run build --workspace @foodresq/web
+npm run preview --workspace @foodresq/web
+```
 
-AI cannot certify freshness, contamination, allergens or food safety. Handling notes are donor-provided. Environmental impact requires disclosed assumptions. Routing durations are estimates, not delivery guarantees.
+The standalone preview shows fictional donation cards with no database or API keys. Open **Discover food**, then expand **Donation details**.
 
-## Deployment
-Vercel root directory `apps/web`, build `npm run build`, output `dist`, and `VITE_API_URL` set to the deployed API. Deploy API and AI separately. Configure MongoDB Atlas, CORS, JWT_SECRET, OPENAI_API_KEY and Cloudinary credentials through hosting environment settings. Never commit secrets.
+## Run with the local API
+
+Copy `.env.example` to `.env` and run MongoDB locally, or use `docker compose up mongo`. Run `npm run dev` from the repository root. The web app runs on port 5173, the API on port 4000, and the optional AI helper on port 8000 when started with Docker Compose. Use `npm run build` and `npm test` for verification.
+
+The API includes geospatial searches, explainable receiver ranking, a conditional reservation step, and Socket.IO notifications. See [API routes](docs/API.md) and [architecture](docs/ARCHITECTURE.md).
+
+The API is a local prototype. Donation and request write routes do not yet have authentication. Publish only the read-only sample frontend. Listings rely on donor-provided handling information and do not certify food safety.
