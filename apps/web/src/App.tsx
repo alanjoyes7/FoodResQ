@@ -69,6 +69,8 @@ async function readJson<T>(path: string, signal: AbortSignal): Promise<T> {
 export default function App() {
   const [items, setItems] = useState<Donation[]>([]);
   const [stats, setStats] = useState<Stats>({});
+  const [query, setQuery] = useState("");
+  const [category, setCategory] = useState("");
   const [mode, setMode] = useState<"loading" | "live" | "sample">(
     API ? "loading" : "sample",
   );
@@ -97,7 +99,19 @@ export default function App() {
       controller.abort();
     };
   }, []);
-  const visible = mode === "sample" ? sampleDonations : items;
+  const listings = mode === "sample" ? sampleDonations : items;
+  const categories = [
+    ...new Set(listings.map((donation) => donation.category)),
+  ].sort();
+  const search = query.trim().toLowerCase();
+  const visible = listings.filter(
+    (donation) =>
+      (!category || donation.category === category) &&
+      (!search ||
+        [donation.foodName, donation.description].some((text) =>
+          text?.toLowerCase().includes(search),
+        )),
+  );
   return (
     <div className="shell">
       <header>
@@ -220,20 +234,51 @@ export default function App() {
               Sample listings. Pickup requests are unavailable in this demo.
             </p>
           )}
+          {listings.length > 0 && (
+            <div className="donation-filters">
+              <label>
+                Search donations
+                <input
+                  type="search"
+                  value={query}
+                  onChange={(event) => setQuery(event.target.value)}
+                />
+              </label>
+              <label>
+                Food category
+                <select
+                  value={category}
+                  onChange={(event) => setCategory(event.target.value)}
+                >
+                  <option value="">All categories</option>
+                  {categories.map((value) => (
+                    <option key={value} value={value}>
+                      {value.replace(/_/g, " ")}
+                    </option>
+                  ))}
+                </select>
+              </label>
+              <p role="status">
+                {visible.length} {visible.length === 1 ? "listing" : "listings"}
+              </p>
+            </div>
+          )}
           {mode === "loading" ? (
             <p role="status">Loading donations…</p>
           ) : visible.length === 0 ? (
             <div className="empty">
-              No live listings yet. New donations will appear here.
+              {listings.length > 0
+                ? "No donations match these filters."
+                : "No live listings yet. New donations will appear here."}
             </div>
           ) : (
             <div className="cards">
-              {visible.slice(0, 6).map((d, i) => (
+              {visible.map((d, i) => (
                 <article className="food" key={d._id}>
                   <div className={"emoji e" + (i % 3)}>
                     {["🥘", "🥐", "🥬"][i % 3]}
                   </div>
-                  <small>{d.category.replace("_", " ")}</small>
+                  <small>{d.category.replace(/_/g, " ")}</small>
                   <h3>{d.foodName}</h3>
                   <p>
                     {d.quantity} {d.unit}

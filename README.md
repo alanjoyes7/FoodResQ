@@ -14,7 +14,7 @@ npm run build --workspace @foodresq/web
 npm run preview --workspace @foodresq/web
 ```
 
-The standalone preview shows fictional donation cards with no database or API keys. Open **Discover food**, then expand **Donation details**.
+The standalone preview shows fictional donation cards with no database or API keys. Open **Discover food**, search listings by name or handling note, filter by food category, and expand **Donation details**.
 
 ## Run with the local API
 
