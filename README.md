@@ -2,7 +2,7 @@
 
 A food-surplus redistribution prototype. It helps donors describe available food and pickup windows, and ranks nearby receivers by distance, quantity, urgency, category, and capacity.
 
-[Existing Vercel frontend](https://foodresq-ten.vercel.app/)
+[Open the read-only FoodResQ demo](https://alanjoyes-foodresq.onrender.com/)
 
 ## Browse the sample listings
 
